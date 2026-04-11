@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <title>Персонализирана поръчка | DeepVision</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap');
+
+        body {
+            background-color: #050505;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            background-image: radial-gradient(circle at top right, #121212, #050505);
+            min-height: 100vh;
+            padding-top: 100px;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        .container-custom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .select-option {
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .select-option.selected {
+            border-color: #3b82f6;
+            background: rgba(59, 130, 246, 0.1);
+            box-shadow: 0 0 30px rgba(59, 130, 246, 0.2);
+        }
+
+        .frame-option:hover .zoom-icon { opacity: 1; }
+
+        .zoom-icon {
+            position: absolute;
+            top: 10px; right: 10px;
+            background: rgba(0, 0, 0, 0.6);
+            width: 35px; height: 35px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; opacity: 0; transition: opacity 0.3s; z-index: 20;
+        }
+
+        .upload-area {
+            border: 2px dashed rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .upload-area:hover {
+            border-color: #3b82f6;
+            background: rgba(59, 130, 246, 0.05);
+        }
+
+        #zoom-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 10000;
+            align-items: center; justify-content: center;
+        }
+
+        .btn-loading {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+
+<div id="nav-placeholder"></div>
+
+<main class="container-custom pb-40">
+    <div class="text-center mb-16">
+        <h1 class="font-black uppercase italic tracking-tighter leading-none">
+            <span class="text-white text-4xl block mb-2">ИЗРАЗИ</span>
+            <span class="text-blue-500 text-6xl md:text-8xl block">СЕБЕ СИ</span>
+        </h1>
+        <div class="h-0.5 w-[460px] bg-gradient-to-r from-blue-400 to-purple-600 my-8 mx-auto"></div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+        <div class="space-y-12">
+            <section>
+                <h3 class="text-xl font-bold uppercase italic mb-6 flex items-center gap-3">
+                    <i class="fas fa-cloud-upload-alt text-blue-500"></i> 1. Качи изображение
+                </h3>
+                <label class="upload-area rounded-3xl p-10 flex flex-col items-center justify-center cursor-pointer group h-64">
+                    <input type="file" id="fileInput" class="hidden" accept="image/*" onchange="previewUpload(this)">
+                    <div id="upload-preview" class="text-center">
+                        <i class="fas fa-image text-5xl text-gray-700 mb-4 group-hover:text-blue-500 transition-colors"></i>
+                        <p class="text-gray-500 font-bold uppercase text-xs tracking-widest">Кликни или пусни файл тук</p>
+                        <p class="text-[10px] text-gray-700 mt-2 italic text-nowrap">Максимално качество (8MB)</p>
+                    </div>
+                </label>
+            </section>
+
+            <section class="space-y-4">
+                <h3 class="text-xl font-bold uppercase italic mb-6 flex items-center gap-3">
+                    <i class="fas fa-user-edit text-blue-500"></i> 2. Контакти
+                </h3>
+                <div class="space-y-4">
+                    <input type="text" id="custName" placeholder="Две имена" class="w-full bg-white/5 border border-white/10 p-4 rounded-xl outline-none focus:border-blue-500 transition-colors text-white">
+                    <input type="email" id="custEmail" placeholder="Имейл адрес" class="w-full bg-white/5 border border-white/10 p-4 rounded-xl outline-none focus:border-blue-500 transition-colors text-white">
+                    <textarea id="custMessage" placeholder="Допълнителни инструкции (незадължително)..." rows="5" class="w-full bg-white/5 border border-white/10 p-4 rounded-xl outline-none focus:border-blue-500 transition-colors text-white resize-none"></textarea>
+                </div>
+            </section>
+        </div>
+
+        <div class="space-y-12">
+            <section id="style-section" class="space-y-6">
+                <h3 class="text-xl font-bold uppercase italic flex items-center gap-3">
+                    <i class="fas fa-palette text-blue-500"></i> 3. Избери визуален стил
+                </h3>
+                <div class="grid grid-cols-3 gap-4" id="style-selector">
+                    <div class="select-option rounded-xl p-5 text-center flex flex-col items-center gap-3 group" onclick="selectStyle(this, 'Classic')">
+                        <div class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-gray-500 group-hover:text-blue-400 transition-colors">
+                            <i class="fas fa-camera text-xl"></i>
+                        </div>
+                        <p class="font-bold uppercase text-xs tracking-widest text-white">Classic</p>
+                    </div>
+                    <div class="select-option rounded-xl p-5 text-center flex flex-col items-center gap-3 group" onclick="selectStyle(this, 'Neon')">
+                        <div class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-gray-500 group-hover:text-purple-400 transition-colors">
+                            <i class="fas fa-bolt text-xl"></i>
+                        </div>
+                        <p class="font-bold uppercase text-xs tracking-widest text-white">Neon</p>
+                    </div>
+                    <div class="select-option rounded-xl p-5 text-center flex flex-col items-center gap-3 group" onclick="selectStyle(this, 'Blueprint')">
+                        <div class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-gray-500 group-hover:text-blue-400 transition-colors">
+                            <i class="fas fa-drafting-compass text-xl"></i>
+                        </div>
+                        <p class="font-bold uppercase text-xs tracking-widest text-white">Blueprint</p>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h3 class="text-xl font-bold uppercase italic mb-6 flex items-center gap-3">
+                    <i class="fas fa-border-all text-blue-500"></i> 4. Избери рамка
+                </h3>
+                <div class="grid grid-cols-2 gap-4" id="frame-selector">
+                    <div class="select-option frame-option rounded-2xl p-4" onclick="selectFrame(this, 'Classic Black')">
+                        <div class="zoom-icon" onclick="openZoom('images/Dark_Frame.jpg', event)">
+                            <i class="fas fa-search-plus text-xs text-white"></i>
+                        </div>
+                        <img src="images/Dark_Frame.jpg" alt="Black" class="w-full h-32 object-cover rounded-lg mb-3">
+                        <p class="text-center font-bold uppercase text-[10px] tracking-widest text-white">Classic Black</p>
+                    </div>
+                    <div class="select-option frame-option rounded-2xl p-4" onclick="selectFrame(this, 'Minimalist White')">
+                        <div class="zoom-icon" onclick="openZoom('images/White_Frame.jpg', event)">
+                            <i class="fas fa-search-plus text-xs text-white"></i>
+                        </div>
+                        <img src="images/White_Frame.jpg" alt="White" class="w-full h-32 object-cover rounded-lg mb-3">
+                        <p class="text-center font-bold uppercase text-[10px] tracking-widest text-white">Minimalist White</p>
+                    </div>
+                </div>
+            </section>
+
+            <div class="space-y-6">
+                <div class="bg-blue-500/5 border border-blue-500/20 rounded-2xl p-6 flex items-start gap-4">
+                    <i class="fas fa-info-circle text-blue-500 mt-1"></i>
+                    <div>
+                        <p class="text-blue-400 font-bold uppercase text-[10px] tracking-widest mb-1 text-nowrap">Важна информация</p>
+                        <p class="text-gray-400 text-[16px] leading-relaxed italic">
+                            Времето за изработка на custom поръчка е <span class="text-white font-bold text-nowrap">2-4 сед</span>.
+                        </p>
+                    </div>
+                </div>
+
+                <button id="submitBtn" onclick="submitCustomOrder()" class="w-full py-6 bg-white text-black font-black uppercase tracking-[0.3em] rounded-2xl hover:bg-blue-500 hover:text-white transition-all shadow-2xl flex items-center justify-center gap-3">
+                    Изпрати запитване
+                </button>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div id="zoom-modal" onclick="this.style.display='none'">
+    <img id="zoomed-img" src="" class="max-w-[90%] max-h-[90%] shadow-2xl rounded-lg">
+</div>
+
+<script>
+    let selectedFrameName = "";
+    let selectedStyleName = "";
+    let base64File = "";
+    let fileName = "";
+
+    function selectFrame(element, name) {
+        document.querySelectorAll('#frame-selector .select-option').forEach(opt => opt.classList.remove('selected'));
+        element.classList.add('selected');
+        selectedFrameName = name;
+    }
+
+    function selectStyle(element, name) {
+        document.querySelectorAll('#style-selector .select-option').forEach(opt => opt.classList.remove('selected'));
+        element.classList.add('selected');
+        selectedStyleName = name;
+    }
+
+    function openZoom(src, event) {
+        event.stopPropagation();
+        const modal = document.getElementById('zoom-modal');
+        const img = document.getElementById('zoomed-img');
+        img.src = src;
+        modal.style.display = 'flex';
+    }
+
+    function previewUpload(input) {
+        if (input.files && input.files[0]) {
+            fileName = input.files[0].name;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                base64File = e.target.result;
+                const preview = document.getElementById('upload-preview');
+                preview.innerHTML = `
+                    <div class="relative inline-block">
+                        <img src="${base64File}" class="max-h-32 mx-auto rounded-xl shadow-lg border border-white/10">
+                        <div class="absolute -top-2 -right-2 bg-blue-500 text-white w-6 h-6 rounded-full flex items-center justify-center shadow-lg">
+                            <i class="fas fa-check text-[10px]"></i>
+                        </div>
+                    </div>
+                    <p class="text-blue-400 text-[9px] font-bold uppercase tracking-widest mt-2">Готово!</p>
+                `;
+            }
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+
+    async function submitCustomOrder() {
+        const btn = document.getElementById('submitBtn');
+        const name = document.getElementById('custName').value;
+        const email = document.getElementById('custEmail').value;
+        const message = document.getElementById('custMessage').value;
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwwlK0qwMj1rHHTBJGtAL1DuYb9937oBup_rpcXwGIEAsvChoVix2I_R4tDimF_EuBDNg/exec';
+
+        if (!name || !email || !base64File || !selectedFrameName || !selectedStyleName) {
+            alert("Моля, попълнете име, имейл, качете снимка и изберете стил и рамка.");
+            return;
+        }
+
+        btn.classList.add('btn-loading');
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Изпращане...';
+
+        const payload = {
+            form_type: "CUSTOM_ORDER",
+            name: name, email: email, message: message,
+            frame: selectedFrameName, style: selectedStyleName,
+            fileData: base64File, fileName: fileName
+        };
+
+        try {
+            await fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: JSON.stringify(payload) });
+            alert("Благодарим Ви! Запитването беше изпратено.");
+            window.location.reload();
+        } catch (error) {
+            alert("Грешка при изпращане.");
+            btn.classList.remove('btn-loading');
+            btn.innerText = 'Изпрати запитване';
+        }
+    }
+</script>
+
+<script src="js/navbar.js"></script>
+<script src="js/footer.js"></script>
+</body>
+</html>

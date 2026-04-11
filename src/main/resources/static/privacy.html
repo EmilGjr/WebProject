@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <title>Поверителност | DeepVision</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;900&display=swap');
+
+        body {
+            background-color: #050505;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            padding-top: 100px;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        .container-fluid {
+            max-width: 1400px; /* Малко по-тесен за по-добра четимост на текст */
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .legal-card {
+            background: rgba(20, 20, 20, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            height: 100%; /* За да са еднакво високи в реда */
+            transition: all 0.3s ease;
+        }
+
+        .legal-card:hover {
+            border-color: rgba(59, 130, 246, 0.4);
+            background: rgba(25, 25, 25, 0.8);
+        }
+
+        .number-tag {
+            background: linear-gradient(to bottom, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 2.5rem;
+            font-weight: 900;
+            font-style: italic;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            font-style: italic;
+            letter-spacing: -0.02em;
+        }
+
+        .prism-line-center {
+            height: 3px;
+            width: 80px;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899);
+            margin: 2rem auto;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div id="nav-placeholder"></div>
+
+<main class="container-fluid pb-40">
+
+    <div class="text-center mb-24">
+        <h1 class="font-black uppercase italic tracking-tighter leading-none">
+            <span class="text-white text-4xl md:text-5xl block mb-4">ПОЛИТИКА</span>
+            <span class="text-blue-500 text-5xl md:text-7xl block">ЗА ПОВЕРИТЕЛНОСТ</span>
+        </h1>
+        <div class="prism-line-center h-0.5 w-[800px] bg-gradient-to-r from-blue-400 to-purple-600 mt-6 mx-auto"></div>
+        <p class="text-gray-600 font-bold tracking-[0.5em] text-[10px] uppercase">Legal Documentation // 2026</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <div class="legal-card p-10 rounded-[2rem]">
+            <div class="flex items-center gap-5 mb-6">
+                <span class="number-tag pr-1">1</span>
+                <h2 class="section-title">Обща информация</h2>
+            </div>
+            <p class="text-gray-400 text-lg leading-relaxed font-light">
+                Ние в <span class="text-white font-bold">DeepVision</span> уважаваме вашата поверителност. Тази политика обяснява как събираме, използваме и защитаваме личната информация, която ни предоставяте при използването на нашия уебсайт.
+            </p>
+        </div>
+
+        <div class="legal-card p-10 rounded-[2rem]">
+            <div class="flex items-center gap-5 mb-6">
+                <span class="number-tag pr-1">2</span>
+                <h2 class="section-title"> Какви данни събираме?</h2>
+            </div>
+            <p class="text-gray-400 text-lg leading-relaxed font-light">
+                При извършване на поръчка или запитване през нашите контактни форми, ние събираме следните данни:
+            </p>
+            <ul>
+                <li>Имена (Име и Фамилия)</li>
+                <li>Електронен адрес (E-mail)</li>
+                <li>Телефон за контакт</li>
+                <li>Адрес за доставка (само при поръчка)</li>
+            </ul>
+        </div>
+
+        <div class="legal-card p-10 rounded-[2rem]">
+            <div class="flex items-center gap-5 mb-6">
+                <span class="number-tag pr-1">3</span>
+                <h2 class="section-title">Цел на обработката</h2>
+            </div>
+            <p class="text-gray-400 text-lg leading-relaxed font-light">
+                Вашите данни се използват единствено за следните цели:
+            </p>
+            <ul>
+                <li>Обработка и доставка на вашата поръчка.</li>
+                <li>Комуникация с вас относно запитвания през контактната форма.</li>
+                <li>Изпълнение на законови задължения (например счетоводни документи).</li>
+            </ul>
+        </div>
+
+        <div class="legal-card p-10 rounded-[2rem]">
+            <div class="flex items-center gap-5 mb-6">
+                <span class="number-tag pr-1">4</span>
+                <h2 class="section-title">Защита на информацията</h2>
+            </div>
+            <p class="text-gray-400 text-lg leading-relaxed font-light">
+                Използваме сигурни протоколи за пренос на данни и съхраняваме информацията ви в защитени облачни структури (Google Cloud). Ние <span class="text-white font-bold">не продаваме</span> и не предоставяме вашите данни на трети лица за маркетингови цели.
+            </p>
+        </div>
+
+        <div class="legal-card p-10 rounded-[2rem]">
+            <div class="flex items-center gap-5 mb-6">
+                <span class="number-tag pr-1">5</span>
+                <h2 class="section-title">Вашите права</h2>
+            </div>
+            <p class="text-gray-400 text-lg leading-relaxed font-light">
+                Вие имате право по всяко време да поискате информация за съхраняваните от нас ваши данни, както и да поискате тяхното коригиране или изтриване ("правото да бъдеш забравен"). За целта се свържете с нас на <span class="text-white font-bold">deepvisionbg@gmail.com</span>.
+            </p>
+        </div>
+
+        <div class="legal-card p-10 rounded-[2rem]">
+            <div class="flex items-center gap-5 mb-6">
+                <span class="number-tag pr-1">6</span>
+                <h2 class="section-title">Бисквитки</h2>
+            </div>
+            <p class="text-gray-400 text-lg leading-relaxed font-light">
+                Нашият сайт използва минимален брой "бисквитки" за технически цели и за подобряване на потребителското изживяване. Можете да ги деактивирате от настройките на вашия браузър.
+            </p>
+        </div>
+
+    </div>
+</main>
+<script src="js/navbar.js"></script>
+<script src="js/footer.js"></script>
+
+</body>
+</html>

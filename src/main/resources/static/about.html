@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <title>За DeepVision | Акрилно Изкуство</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap');
+
+        body {
+            background-color: #050505;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            padding-top: 100px;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        .container-fluid {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Glass Spec Card */
+        .spec-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 2.5rem;
+            padding: 3rem;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .spec-card:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(59, 130, 246, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .prism-text {
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 900;
+        }
+
+        /* Технически детайл - линия */
+        .tech-line {
+            width: 40px;
+            height: 2px;
+            background: #3b82f6;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+        }
+
+        .icon-box {
+            width: 50px;
+            height: 50px;
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center; /* ТОВА СИ ГИ ПОДРАВНЯВА ВЕРТИКАЛНО */
+            justify-content: center; /* ТОВА ГИ ПОДРАВНЯВА ХОРИЗОНТАЛНО */
+            margin-bottom: 2rem;
+            color: #3b82f6;
+            margin-left: auto; /* <--- Тези два реда са */
+            margin-right: auto; /* <--- за центриране на самото квадратче в картата */
+        }
+    </style>
+</head>
+<body>
+
+<div id="nav-placeholder"></div>
+
+<main class="container-fluid pb-40">
+
+    <div class="text-center mb-32">
+        <h1 class="font-black uppercase italic tracking-tighter leading-none">
+            <span class="text-white text-4xl md:text-5xl block mb-4">НИЕ СМЕ</span>
+            <span class="text-blue-500 text-6xl md:text-9xl block">DEEPVISION</span>
+        </h1>
+        <div class="h-0.5 w-[830px] bg-gradient-to-r from-blue-500 to-purple-600 my-10 mx-auto rounded-full"></div>
+        <p class="text-gray-500 font-bold tracking-[0.6em] text-[10px] uppercase">Engineering Aesthetics // Est. 2026</p>
+    </div>
+
+    <div class="max-w-4xl mx-auto text-center mb-40">
+        <h2 class="text-3xl md:text-6xl font-black italic uppercase mb-10 leading-[1.1]">
+            Какво <span class="prism-text pr-1.5">предлагаме?</span>
+        </h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-32 max-w-6xl mx-auto">
+
+        <div class="spec-card">
+            <div class="icon-box"><i class="fas fa-layer-group"></i></div>
+            <div class="tech-line"></div>
+            <h3 class="text-white font-black uppercase italic text-lg mb-4">Двоен панел</h3>
+            <p class="text-gray-500 text-sm leading-relaxed font-medium">
+                Конструкция от два висококачествени полимерни панела. Изображението е защитено в "сандвич", което елиминира риска от надраскване или зацапване на самия дизайн.
+            </p>
+        </div>
+
+        <div class="spec-card">
+            <div class="icon-box"><i class="fas fa-stamp"></i></div>
+            <div class="tech-line"></div>
+            <h3 class="text-white font-black uppercase italic text-lg mb-4">UV DTF печат</h3>
+            <p class="text-gray-500 text-sm leading-relaxed font-medium">
+                Използваме UV DTF трансфери с висока резолюция. Тази технология позволява на мастилото да не губи своя цвят, който улавя светлината и придава на дизайна "жив" вид.
+            </p>
+        </div>
+
+        <div class="spec-card">
+            <div class="icon-box"><i class="fas fa-hands-bubbles"></i></div>
+            <div class="tech-line"></div>
+            <h3 class="text-white font-black uppercase italic text-lg mb-4">Ръчна изработка</h3>
+            <p class="text-gray-500 text-sm leading-relaxed font-medium">
+                Всеки детайл се монтира ръчно. От прецизното центриране на UV стикера до почистването и финалното сглобяване на рамката – ние контролираме всяка секунда от процеса.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="mt-40 text-center relative">
+        <div class="prism-line-center h-px w-20 bg-white/10 mb-20 mx-auto"></div>
+
+        <h4 class="text-white font-black uppercase italic tracking-tighter text-3xl md:text-5xl mb-12 max-w-2xl mx-auto leading-tight">
+            Имаш уникална идея?
+            <span class="prism-text block mt-2">Ние ще я направим реална.</span>
+        </h4>
+
+        <a href="custom.html" class="inline-block border border-blue-500 text-blue-500 px-12 py-5 rounded-full font-black uppercase text-[10px] tracking-[0.2em] hover:bg-blue-500 hover:text-white hover:scale-105 transition-all duration-300 shadow-[0_0_30px_rgba(59,130,246,0.2)]">
+            Създай своя дизайн
+        </a>
+    </div>
+
+</main>
+
+<script src="js/navbar.js"></script>
+<script src="js/footer.js"></script>
+
+</body>
+</html>

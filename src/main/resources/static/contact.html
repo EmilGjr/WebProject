@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <title>Контакти | DeepVision</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap');
+
+        :root {
+            --glass: rgba(10, 10, 10, 0.8);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            /* КОРЕКЦИЯ НА ФОНА ЗА СЪВПАДАНЕ С ДРУГИТЕ СТРАНИЦИ */
+            background-color: #050505;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            background-image: radial-gradient(circle at top right, #121212, #050505);
+            min-height: 100vh;
+            padding-top: 80px;
+            margin: 0;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100% !important;
+            max-width: 1800px !important;
+            margin: 0 auto !important;
+            padding-left: 3rem !important;
+            padding-right: 3rem !important;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 2.5rem;
+        }
+
+        .input-dark {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            color: white;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .input-dark:focus {
+            border-color: #3b82f6;
+            background: rgba(59, 130, 246, 0.05);
+            outline: none;
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.15);
+        }
+
+        .btn-gradient {
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            transition: all 0.3s ease;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+        }
+
+        .btn-gradient:hover {
+            box-shadow: 0 0 30px rgba(59, 130, 246, 0.5);
+            transform: translateY(-3px);
+        }
+
+        .contact-icon {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(139, 92, 246, 0.1));
+            border: 1px solid var(--glass-border);
+        }
+    </style>
+</head>
+<body>
+
+<div id="nav-placeholder"></div>
+
+<main class="container mx-auto pt-20 pb-40">
+    <div class="max-w-5xl mx-auto">
+
+        <header class="text-center mb-20">
+            <h1 class="text-5xl md:text-7xl font-black uppercase italic tracking-tighter mb-4">
+                Свържи се с <span class="text-blue-400">нас</span>
+            </h1>
+            <div class="prism-line-center h-0.5 w-[650px] bg-gradient-to-r from-blue-400 to-purple-600 my-8 mx-auto"></div>
+            <p class="text-gray-500 mt-8 text-lg font-light max-w-xl mx-auto italic">
+                Имаш въпрос или нещо не ясно? Пиши ни.
+            </p>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+            <div class="lg:col-span-1 space-y-6">
+                <div class="glass-card p-8 flex items-center gap-6 border border-white/5 hover:border-white/20 transition-all duration-500">
+                    <div class="w-14 h-14 rounded-2xl contact-icon flex items-center justify-center text-blue-400 text-2xl shadow-inner">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div>
+                        <p class="text-[9px] font-black uppercase tracking-[0.2em] text-gray-500 mb-1">Пиши ни</p>
+                        <p class="text-white font-bold text-sm tracking-tight">deepvisionbg@gmail.com</p>
+                    </div>
+                </div>
+
+                <div class="glass-card p-8 flex items-center gap-6 border border-white/5 hover:border-white/20 transition-all duration-500">
+                    <div class="w-14 h-14 rounded-2xl contact-icon flex items-center justify-center text-purple-400 text-2xl shadow-inner">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div>
+                        <p class="text-[9px] font-black uppercase tracking-[0.2em] text-gray-500 mb-1">Доставка</p>
+                        <p class="text-white font-bold text-sm tracking-tight">2-4 работни дни</p>
+                    </div>
+                </div>
+
+                <div class="glass-card p-8 flex items-center gap-6 border border-white/5 hover:border-white/20 transition-all duration-500">
+                    <div class="w-14 h-14 rounded-2xl contact-icon flex items-center justify-center text-pink-400 text-2xl shadow-inner">
+                        <i class="fab fa-instagram"></i>
+                    </div>
+                    <div>
+                        <p class="text-[9px] font-black uppercase tracking-[0.2em] text-gray-500 mb-1">Последвай ни</p>
+                        <p class="text-white font-bold text-sm tracking-tight">@deepvision.art</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-2">
+                <div class="glass-card p-12 h-full border border-white/10 relative overflow-hidden">
+                    <div class="absolute -top-24 -right-24 w-48 h-48 bg-blue-500/10 blur-[100px] rounded-full"></div>
+
+                    <form id="contact-form" class="space-y-8 relative z-10">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div class="space-y-3">
+                                <label class="text-[10px] font-black uppercase text-gray-500 tracking-widest ml-1">Име</label>
+                                <input type="text" placeholder="John" required class="input-dark w-full p-5 rounded-[1.5rem] placeholder:text-white/10">
+                            </div>
+
+                            <div class="space-y-3">
+                                <label class="text-[10px] font-black uppercase text-gray-500 tracking-widest ml-1">Фамилия</label>
+                                <input type="text" placeholder="Doe" required class="input-dark w-full p-5 rounded-[1.5rem] placeholder:text-white/10">
+                            </div>
+                        </div>
+
+                        <div class="space-y-3">
+                            <label class="text-[10px] font-black uppercase text-gray-500 tracking-widest ml-1">Имейл</label>
+                            <input type="email" placeholder="john@example.com" required class="input-dark w-full p-5 rounded-[1.5rem] placeholder:text-white/10">
+                        </div>
+
+                        <div class="space-y-3">
+                            <label class="text-[10px] font-black uppercase text-gray-500 tracking-widest ml-1">Съобщение</label>
+                            <textarea rows="5" placeholder="Твоята идея..." required class="input-dark w-full p-5 rounded-[1.5rem] resize-none placeholder:text-white/10"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full btn-gradient text-white py-6 rounded-[1.5rem] font-black shadow-2xl flex items-center justify-center gap-4 active:scale-95">
+                            <span>Изпрати запитването</span>
+                            <i class="fas fa-paper-plane text-[10px]"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</main>
+
+<script src="js/navbar.js"></script>
+<script src="js/footer.js"></script>
+
+</body>
+</html>
+
+<script>
+    async function sendContact(event) {
+        event.preventDefault();
+
+        const form = event.target;
+        const btn = document.getElementById('submit-btn');
+        const originalText = btn.innerHTML;
+
+        // Визуална индикация за зареждане
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner animate-spin"></i> Изпращане...';
+
+        const formData = new FormData(form);
+        const searchParams = new URLSearchParams();
+
+        // Добавяме тип на формата за Google Script, за да знае че е съобщение, а не поръчка
+        searchParams.append('form_type', 'CONTACT_FORM');
+        formData.forEach((value, key) => {
+            searchParams.append(key, value);
+        });
+
+        try {
+            // ТВОЯТ URL ОТ GOOGLE APPS SCRIPT
+            const googleScriptUrl = "https://script.google.com/macros/s/AKfycbwwlK0qwMj1rHHTBJGtAL1DuYb9937oBup_rpcXwGIEAsvChoVix2I_R4tDimF_EuBDNg/exec";
+
+            const response = await fetch(googleScriptUrl, {
+                method: 'POST',
+                body: searchParams,
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded"
+                }
+            });
+
+            if (response.ok) {
+                form.classList.add('hidden');
+                document.getElementById('success-msg').classList.remove('hidden');
+            } else {
+                throw new Error("Грешка при изпращане");
+            }
+        } catch (error) {
+            console.error("Грешка:", error);
+            alert("Възникна грешка. Моля, опитайте отново по-късно.");
+            btn.disabled = false;
+            btn.innerHTML = originalText;
+        }
+    }
+</script>
+
+</body>
+</html>

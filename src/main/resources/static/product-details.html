@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <title>Детайли за продукта | DeepVision</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap');
+
+        :root {
+            --accent-prism: linear-gradient(90deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #8b00ff);
+            --glass: rgba(10, 10, 10, 0.8);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            background-color: #050505;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            background-image: radial-gradient(circle at top right, #121212, #050505);
+            min-height: 100vh;
+            padding-top: 80px;
+            margin: 0;
+        }
+
+        .container {
+            width: 100% !important;
+            max-width: 1600px !important;
+            margin: 0 auto !important;
+            padding: 1.5rem 2rem !important; /* Намален паддинг за компактност */
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 2.5rem;
+            overflow: hidden;
+        }
+
+        /* СНИМКА - Оптимизирана за височина */
+        .image-container {
+            position: relative;
+            overflow: hidden;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--glass-border);
+            height: 420px; /* Фиксирана височина, за да не "бута" всичко надолу */
+        }
+
+        #p-main-image {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+        }
+
+        /* ГАЛЕРИЯ - Без рязане на снимките */
+        #p-gallery div {
+            width: 120px;
+            height: 75px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        #p-gallery div img {
+            width: 85%;
+            height: 85%;
+            object-fit: contain; /* Цялата снимка се вижда */
+        }
+
+        /* БУТОНИ И ЕЛЕМЕНТИ */
+        .style-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        .style-btn.active {
+            border-color: #3b82f6;
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        .btn-primary {
+            background-color: #ffffff !important;
+            color: #000000 !important;
+            font-weight: 900;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #3b82f6 !important;
+            color: #ffffff !important;
+            transform: translateY(-2px);
+        }
+
+        #p-gallery::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body>
+
+<div id="nav-placeholder"></div>
+
+<div id="loader" class="text-center py-10 text-blue-400">
+    <i class="fas fa-spinner fa-spin text-3xl"></i>
+</div>
+
+<div id="content" class="container hidden">
+    <div class="glass-card flex flex-col lg:flex-row items-stretch border border-white/10">
+
+        <div class="lg:w-[55%] p-6 flex flex-col border-r border-white/5 bg-black/10">
+            <div class="image-container w-full flex items-center justify-center rounded-[2rem] shadow-2xl relative">
+                <img id="p-main-image" src="" alt="Main Product">
+                <div class="absolute top-5 right-5 bg-black/60 backdrop-blur-md border border-white/10 px-3 py-1.5 rounded-lg text-[9px] uppercase font-black tracking-widest text-blue-400">
+                    Premium Acrylic
+                </div>
+            </div>
+
+            <div id="p-gallery" class="flex gap-4 justify-center mt-6 overflow-x-auto w-full pb-2"></div>
+
+            <div class="flex justify-around items-center pt-6 mt-auto border-t border-white/5">
+                <div class="flex items-center gap-2 text-[12px] text-gray-500 uppercase tracking-widest font-bold">
+                    <i class="fas fa-truck-fast text-blue-500"></i> Доставка 3-4 дни
+                </div>
+                <div class="flex items-center gap-2 text-[12px] text-gray-500 uppercase tracking-widest font-bold">
+                    <i class="fas fa-certificate text-purple-500"></i> UV Защита
+                </div>
+            </div>
+        </div>
+
+        <div class="lg:w-[45%] p-10 flex flex-col justify-between">
+            <div>
+                <div class="mb-6">
+                    <h1 id="p-name" class="text-5xl font-black text-white leading-[1.1] uppercase tracking-tighter italic"></h1>
+                    <div class="h-0.5 w-[400px] bg-gradient-to-r from-blue-500 to-purple-600 mt-4 rounded-full"></div>
+                </div>
+
+                <p id="p-main-description" class="text-gray-300 text-lg leading-relaxed font-light mb-6"></p>
+
+                <div class="py-3 border-l-4 border-blue-500 pl-5 bg-blue-500/5 rounded-r-xl mb-6">
+                    <span class="text-[10px] font-black text-blue-400 uppercase tracking-widest block mb-1 opacity-90">Стил</span>
+                    <p id="p-style-description" class="text-gray-300 text-lg italic font-medium leading-snug"></p>
+                </div>
+
+                <div class="space-y-3">
+                    <div class="flex gap-2" id="style-selector">
+                        <button onclick="selectStyle(0, 'Classic')" id="btn-style-0" class="style-btn flex-1 py-3.5 rounded-xl font-bold text-[15px] uppercase tracking-wider text-white">Classic</button>
+                        <button onclick="selectStyle(1, 'Neon')" id="btn-style-1" class="style-btn flex-1 py-3.5 rounded-xl font-bold text-[15px] uppercase tracking-wider text-white">Neon</button>
+                        <button onclick="selectStyle(2, 'Blueprint')" id="btn-style-2" class="style-btn flex-1 py-3.5 rounded-xl font-bold text-[15px] uppercase tracking-wider text-white">Blueprint</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 border-t border-white/10 mt-6">
+                <div class="flex justify-between items-center mb-6">
+                    <div class="flex items-center gap-6 mb-6">
+                        <div class="flex items-baseline gap-2">
+                            <span id="p-price" class="text-6xl font-black text-white tracking-tighter italic leading-none"></span>
+                            <span class="text-xl font-bold text-blue-400 italic">EUR</span>
+                        </div>
+                        <div id="p-stock-display" class="mt-2"></div>
+                    </div>
+
+                    <div class="flex items-center bg-white/5 border border-white/10 rounded-2xl p-2 shadow-inner">
+                        <span class="px-3 text-[10px] font-black text-gray-500 uppercase border-r border-white/10 mr-2">Qty</span>
+                        <input type="number" id="p-qty" value="1" min="1" max="4" class="w-10 bg-transparent text-center font-black text-white text-2xl outline-none">
+                    </div>
+                </div>
+
+                <button onclick="addToCartFromDetails()" class="w-full btn-primary py-6 rounded-2xl flex items-center justify-center gap-4 active:scale-95 transition-all uppercase tracking-widest text-xs">
+                    <i class="fas fa-shopping-cart"></i> Добави в количката
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="js/navbar.js"></script>
+
+<script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const productId = urlParams.get('id');
+    let currentProduct = null;
+    let selectedStyleIndex = 0;
+    let selectedStyleName = "Classic";
+
+    const styleDescriptions = {
+        "Classic": "Класическа елегантност. Classic дизайна отразява естествената красота, наблягайки на на цялостната форма и изтънченост.",
+        "Neon": "Експлозия от цветове. Neon стилът добавя ярки акценти и футу- ристично излъчване, прескачайки границите на въображението.",
+        "Blueprint": "Техническа естетика. Blueprint варианът показва схематичните детайли на обекта, вдъхновени от инженерните чертежи."
+    };
+
+    async function fetchProductDetails() {
+        try {
+            const res = await fetch('/api/products/' + productId);
+            currentProduct = await res.json();
+
+            if (typeof currentProduct.stock === 'string') {
+                currentProduct.stock = currentProduct.stock.split(',').map(Number);
+            } else if (typeof currentProduct.stock === 'number') {
+                currentProduct.stock = [currentProduct.stock, currentProduct.stock, currentProduct.stock];
+            }
+
+            document.getElementById('p-name').innerText = currentProduct.name;
+            document.getElementById('p-main-description').innerText = currentProduct.description;
+            document.getElementById('p-price').innerText = Number(currentProduct.price).toFixed(2);
+
+            // 1. Генерираме визуалната правоъгълна галерия
+            renderStyleGallery();
+
+            // 2. Избираме първия наличен стил
+            let firstAvailable = currentProduct.stock.findIndex(s => s > 0);
+            if (firstAvailable === -1) firstAvailable = 0;
+
+            const styles = ['Classic', 'Neon', 'Blueprint'];
+            selectStyle(firstAvailable, styles[firstAvailable]);
+            updateStyleButtonsAvailability();
+
+            document.getElementById('loader').style.display = 'none';
+            document.getElementById('content').classList.remove('hidden');
+        } catch (err) {
+            console.error("Грешка:", err);
+        }
+    }
+
+    function renderStyleGallery() {
+        const gallery = document.getElementById('p-gallery');
+        if (!gallery) return;
+
+        const styleNames = ['Classic', 'Neon', 'Blueprint'];
+
+        // Правоъгълна форма (w-36 h-20)
+        gallery.innerHTML = currentProduct.images.slice(0, 3).map((img, index) => `
+            <div onclick="selectStyle(${index}, '${styleNames[index]}')"
+                 id="thumb-${index}"
+                 class="w-36 h-20 bg-black/30 rounded-lg cursor-pointer transition-all duration-300 overflow-hidden border-2 border-transparent flex items-center justify-center">
+                <img src="images/${img}" class="w-full h-full object-cover pointer-events-none transition-transform duration-500">
+
+            </div>
+        `).join('');
+    }
+
+    function selectStyle(index, styleName) {
+        if (!currentProduct || !currentProduct.images[index]) return;
+
+        selectedStyleIndex = index;
+        selectedStyleName = styleName;
+
+        // 1. Смяна на главната снимка
+        const mainImg = document.getElementById('p-main-image');
+        mainImg.style.filter = 'brightness(0.9)';
+        setTimeout(() => {
+            mainImg.src = "images/" + currentProduct.images[index];
+            mainImg.style.filter = 'brightness(1)';
+        }, 150);
+
+        // 2. Смяна на описанието
+        const styleDescElement = document.getElementById('p-style-description');
+        if (styleDescElement) styleDescElement.innerText = styleDescriptions[styleName];
+
+        // 3. Актуализиране на галерията (Всички са светли, само активната е в рамка)
+        document.querySelectorAll('#p-gallery > div').forEach((div, idx) => {
+            const img = div.querySelector('img');
+            if (idx === index) {
+                div.style.borderColor = '#3b82f6'; // Синя рамка за активния
+                div.style.boxShadow = '0 0 15px rgba(59, 130, 246, 0.3)';
+                if(img) img.style.transform = 'scale(1.1)';
+            } else {
+                div.style.borderColor = 'transparent';
+                div.style.boxShadow = 'none';
+                if(img) img.style.transform = 'scale(1)';
+            }
+            div.style.opacity = '1'; // Винаги светли за лесно сравнение
+        });
+
+        // 4. Бутони вдясно
+        document.querySelectorAll('.style-btn').forEach(btn => btn.classList.remove('active'));
+        const activeBtn = document.getElementById(`btn-style-${index}`);
+        if (activeBtn) activeBtn.classList.add('active');
+
+        updateStockDisplay(index, styleName);
+    }
+
+    function updateStockDisplay(index) {
+        const currentStock = currentProduct.stock[index];
+        const stockDisplay = document.getElementById('p-stock-display');
+        const qtyInput = document.getElementById('p-qty');
+
+        if (currentStock > 0) {
+            // Показва само "В НАЛИЧНОСТ"
+            stockDisplay.innerHTML = `
+                <div class="flex items-center gap-2 px-3 py-1 bg-green-500/10 border border-green-500/20 rounded-full">
+                    <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                    <span class="text-green-500 text-[10px] font-black uppercase tracking-[0.2em]">В Наличност</span>
+                </div>`;
+
+            const allowedMax = Math.min(4, currentStock);
+            qtyInput.max = allowedMax;
+            if (parseInt(qtyInput.value) < 1) qtyInput.value = 1;
+
+            document.querySelector('.btn-primary').disabled = false;
+            document.querySelector('.btn-primary').style.opacity = "1";
+        } else {
+            // Показва само "ИЗЧЕРПАН"
+            stockDisplay.innerHTML = `
+                <div class="flex items-center gap-2 px-3 py-1 bg-red-500/10 border border-red-500/20 rounded-full">
+                    <span class="w-2 h-2 bg-red-500 rounded-full"></span>
+                    <span class="text-red-500 text-[10px] font-black uppercase tracking-[0.2em]">Изчерпан</span>
+                </div>`;
+
+            qtyInput.value = 0;
+            document.querySelector('.btn-primary').disabled = true;
+            document.querySelector('.btn-primary').style.opacity = "0.5";
+        }
+    }
+
+    document.getElementById('p-qty').addEventListener('input', function() {
+        const currentStock = currentProduct.stock[selectedStyleIndex];
+        // Твърд лимит от 4 или наличността
+        const absoluteMax = Math.min(4, currentStock);
+
+        let val = parseInt(this.value);
+
+        if (val > absoluteMax) {
+            // Връщаме автоматично на макса и не позволяваме повече
+            this.value = absoluteMax;
+        }
+        if (val < 1 && currentStock > 0) {
+            this.value = 1;
+        }
+    });
+
+    function updateStyleButtonsAvailability() {
+        const styleNames = ['Classic', 'Neon', 'Blueprint'];
+        styleNames.forEach((name, index) => {
+            const btn = document.getElementById(`btn-style-${index}`);
+            const thumb = document.getElementById(`thumb-${index}`);
+            const stock = currentProduct.stock[index] || 0;
+
+            if (stock <= 0) {
+                if (btn) {
+                    btn.disabled = true;
+                    btn.classList.add('opacity-30', 'grayscale');
+                    btn.innerHTML = `${name} <br><span class="text-[8px]">Изчерпан</span>`;
+                }
+                if (thumb) thumb.classList.add('opacity-30', 'grayscale');
+            } else {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.classList.remove('opacity-30', 'grayscale');
+                    btn.innerHTML = name;
+                }
+                if (thumb) thumb.classList.remove('opacity-30', 'grayscale');
+            }
+        });
+    }
+
+    function addToCartFromDetails() {
+        if (!currentProduct) return;
+
+        const qtyInput = document.getElementById('p-qty');
+        const qtyToAdd = parseInt(qtyInput.value) || 1;
+        const stockLimit = currentProduct.stock[selectedStyleIndex];
+
+        // Твърд лимит за поръчка: по-малкото между 4 и наличността в склада
+        const absoluteMax = Math.min(4, stockLimit);
+
+        let cart = JSON.parse(localStorage.getItem('lego_cart')) || [];
+
+        // Търсим дали този продукт със СЪЩИЯ стил вече е в количката
+        const existingIndex = cart.findIndex(item =>
+            item.id === currentProduct.id && item.selectedStyle === selectedStyleName
+        );
+
+        if (existingIndex !== -1) {
+            const currentInCart = cart[existingIndex].quantity;
+
+            // Проверка: Вече има ли 4 в количката?
+            if (currentInCart >= absoluteMax) {
+                alert(`Вече имате максималното позволено количество (${absoluteMax} бр.) от този стил в количката.`);
+                return;
+            }
+
+            // Проверка: Общото количество ще надвиши ли лимита?
+            if (currentInCart + qtyToAdd > absoluteMax) {
+                const allowedMore = absoluteMax - currentInCart;
+                alert(`Можете да добавите още само ${allowedMore} бр., за да не надвишите лимита от ${absoluteMax}.`);
+                qtyInput.value = allowedMore; // Коригираме инпута за улеснение
+                return;
+            }
+
+            cart[existingIndex].quantity += qtyToAdd;
+        } else {
+            // Първоначална проверка, ако продуктът още не е в количката
+            if (qtyToAdd > absoluteMax) {
+                alert(`Максималното количество за поръчка е ${absoluteMax} бр.`);
+                return;
+            }
+
+            const productToAdd = {
+                ...currentProduct,
+                quantity: qtyToAdd,
+                selectedStyle: selectedStyleName,
+                displayImage: currentProduct.images[selectedStyleIndex]
+            };
+            cart.push(productToAdd);
+        }
+
+        // Записваме и визуализираме обратната връзка
+        localStorage.setItem('lego_cart', JSON.stringify(cart));
+        if (typeof updateCartCount === "function") updateCartCount();
+
+        const btn = document.querySelector('.btn-primary');
+        const originalContent = btn.innerHTML;
+        btn.innerHTML = '<i class="fas fa-check"></i> Добавено!';
+        btn.classList.add('bg-green-500');
+        setTimeout(() => {
+            btn.innerHTML = originalContent;
+            btn.classList.remove('bg-green-500');
+        }, 2000);
+    }
+
+    fetchProductDetails();
+</script>
+<script src="js/footer.js"></script>
+</body>
+</html>

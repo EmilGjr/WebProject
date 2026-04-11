@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <title>Твоята Количка | DeepVision</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap');
+
+        body {
+            background-color: #050505; /* Плътно черно */
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            background-image: radial-gradient(circle at top right, #121212, #050505);
+            min-height: 100vh;
+            padding-top: 100px;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        .container-custom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(59, 130, 246, 0.2);
+        }
+
+        .input-dark {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .input-dark:focus {
+            border-color: #3b82f6;
+            background: rgba(59, 130, 246, 0.05);
+            outline: none;
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.1);
+        }
+
+        /* ВРЪЩАНЕ НА ЦВЕТА НА БУТОНИТЕ (ГРАДИЕНТ) */
+        .btn-gradient {
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            transition: all 0.3s ease;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-gradient:hover {
+            box-shadow: 0 0 30px rgba(59, 130, 246, 0.4);
+            transform: translateY(-2px);
+            filter: brightness(1.1);
+        }
+
+        .btn-gradient:active {
+            transform: translateY(0);
+        }
+
+        /* Стил за модала */
+        #checkout-modal {
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body>
+
+<div id="checkout-modal" class="fixed inset-0 z-[200] hidden items-center justify-center p-4 checkout-modal-bg">
+    <div class="glass-card w-full max-w-2xl rounded-[2rem] overflow-hidden relative border border-white/20 text-white">
+        <button onclick="closeCheckout()" class="absolute top-6 right-8 text-gray-400 hover:text-white text-2xl transition">
+            <i class="fas fa-times"></i>
+        </button>
+
+        <div class="p-10">
+            <h2 class="text-3xl font-black uppercase tracking-tighter italic">Данни за <span class="text-blue-400">доставка</span></h2>
+            <div class="h-1 w-20 bg-gradient-to-r from-blue-400 to-purple-600 mt-3 mb-8"></div>
+
+            <form id="order-form" action="https://formspree.io/f/xaqdvywd" method="POST" onsubmit="submitOrder(event)" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <input type="hidden" name="cart_contents" id="cart-contents-input">
+
+                <div class="space-y-2">
+                    <label class="text-[10px] font-bold uppercase text-gray-500 ml-2">Име</label>
+                    <input type="text" name="first_name" required class="input-dark w-full p-4 rounded-xl">
+                </div>
+                <div class="space-y-2">
+                    <label class="text-[10px] font-bold uppercase text-gray-500 ml-2">Фамилия</label>
+                    <input type="text" name="last_name" required class="input-dark w-full p-4 rounded-xl">
+                </div>
+                <div class="space-y-2 md:col-span-2">
+                    <label class="text-[10px] font-bold uppercase text-gray-500 ml-2">Телефон</label>
+                    <input type="tel" name="phone" required class="input-dark w-full p-4 rounded-xl">
+                </div>
+                <div class="md:col-span-2 space-y-2">
+                    <label class="text-[10px] font-bold uppercase text-gray-500 ml-2">Адрес или офис на куриер</label>
+                    <input type="text" name="address" required class="input-dark w-full p-4 rounded-xl">
+                </div>
+
+                <button type="submit" class="md:col-span-2 btn-gradient text-white py-5 rounded-xl font-black uppercase tracking-widest text-sm shadow-xl mt-4">
+                    Потвърди Поръчката
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div id="nav-placeholder"></div>
+
+<div class="container mx-auto pt-6 pb-20 px-4">
+    <header class="mb-6 text-center md:text-left">
+        <h1 class="text-4xl font-black text-white uppercase tracking-tighter italic">Твоята <span class="text-blue-400">Количка</span></h1>
+        <div class="h-1 w-32 bg-gradient-to-r from-blue-400 to-purple-600 mt-4 mx-auto md:mx-0"></div>
+    </header>
+
+    <div class="flex flex-col lg:flex-row gap-10 w-full">
+        <div class="lg:w-2/3">
+            <div id="cart-items-container" class="w-full space-y-6">
+            </div>
+
+            <div id="empty-cart-view" class="glass-card rounded-[2rem] p-12 text-center hidden">
+                <div class="w-24 h-24 bg-white/5 rounded-full flex items-center justify-center border border-white/10 mx-auto mb-8">
+                    <i class="fas fa-shopping-basket text-4xl text-gray-600"></i>
+                </div>
+                <h2 class="text-4xl font-black text-white uppercase italic mb-4 tracking-tighter">Количката е празна</h2>
+                <a href="index.html" class="px-12 py-4 bg-white text-black font-black uppercase tracking-widest rounded-xl hover:bg-blue-500 hover:text-white transition-all inline-block text-sm">Разгледай модели</a>
+            </div>
+        </div>
+
+        <div class="lg:w-1/3">
+            <div class="glass-card rounded-[2rem] p-8 sticky top-32">
+                <h2 class="text-xl font-black text-white uppercase mb-8 tracking-widest italic">Резюме</h2>
+                <div class="space-y-4 mb-8">
+                    <div class="flex justify-between text-gray-400 font-bold uppercase text-[10px]">
+                        <span>Междинна сума</span>
+                        <span id="subtotal" class="text-white">0.00 лв.</span>
+                    </div>
+                    <div class="flex justify-between text-gray-400 font-bold uppercase text-[10px]">
+                        <span>Доставка (куриер)</span>
+                        <span id="shipping-price" class="text-white">6.00 лв.</span>
+                    </div>
+                    <div class="h-px bg-white/10 my-4"></div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-lg font-black text-white uppercase">Общо</span>
+                        <span id="total-price" class="text-4xl font-black text-blue-400 italic">0.00 лв.</span>
+                    </div>
+                </div>
+                <button onclick="checkout()" class="w-full btn-gradient text-white py-5 rounded-xl font-black uppercase tracking-widest text-sm shadow-2xl">
+                    Към доставка <i class="fas fa-arrow-right ml-2 text-xs"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="js/navbar.js"></script>
+<script>
+    // Помощна функция за взимане на актуална наличност от сървъра (вече поддържа масив)
+    async function getProductStock(id) {
+        try {
+            const response = await fetch(`/api/products/${id}`);
+            const product = await response.json();
+            // Ако stock е стринг "5,0,2", го превръщаме в масив
+            if (typeof product.stock === 'string') {
+                return product.stock.split(',').map(Number);
+            }
+            return product.stock;
+        } catch (e) {
+            return 0;
+        }
+    }
+
+    function renderCart() {
+        const cart = JSON.parse(localStorage.getItem('lego_cart')) || [];
+        const container = document.getElementById('cart-items-container');
+        const emptyView = document.getElementById('empty-cart-view');
+
+        if (!container) return;
+
+        if (cart.length === 0) {
+            container.innerHTML = '';
+            container.classList.add('hidden');
+            emptyView.classList.remove('hidden');
+            updateTotals(0); // Нулираме тоталите
+            if (typeof updateCartCount === "function") updateCartCount();
+            return;
+        }
+
+        emptyView.classList.add('hidden');
+        container.classList.remove('hidden');
+
+        let subtotal = 0;
+
+        // Рендираме HTML-а само ако контейнерът е празен (например при първо зареждане)
+        // Това предотвратява премигването на снимките
+        container.innerHTML = cart.map((item, index) => {
+            subtotal += item.price * item.quantity;
+            const itemImg = item.displayImage || (item.images ? item.images[0] : 'default.jpg');
+
+            return `
+            <div class="glass-card rounded-3xl p-6 flex items-center gap-6 transition-all hover:border-white/20">
+                <div class="w-24 h-24 bg-white/5 rounded-2xl p-2 flex-shrink-0 border border-white/10">
+                    <img src="images/${itemImg}" class="w-full h-full object-contain">
+                </div>
+                <div class="flex-grow">
+                    <h3 class="text-lg font-black text-white uppercase">${item.name}</h3>
+                    <p class="text-blue-400 text-[10px] font-bold uppercase tracking-widest mb-1 italic">Стил: ${item.selectedStyle || 'Classic'}</p>
+                    <p class="text-white/60 font-black text-xl">${Number(item.price).toFixed(2)} eu.</p>
+                </div>
+                <div class="flex items-center gap-4 bg-white/5 px-4 py-2 rounded-xl border border-white/10 text-white">
+                    <button onclick="changeQty(${index}, -1)" class="hover:text-blue-400"><i class="fas fa-minus text-xs"></i></button>
+                    <span id="qty-${index}" class="font-black min-w-[20px] text-center">${item.quantity}</span>
+                    <button onclick="changeQty(${index}, 1)" id="plus-${index}"
+                        class="${item.quantity >= 4 ? 'opacity-20 cursor-not-allowed' : 'hover:text-blue-400'} transition-all">
+                        <i class="fas fa-plus text-xs"></i>
+                    </button>
+                </div>
+                <button onclick="removeItem(${index})" class="text-gray-500 hover:text-red-500 p-2"><i class="fas fa-trash-alt text-xl"></i></button>
+            </div>`;
+        }).join('');
+
+        updateTotals(subtotal);
+        if (typeof updateCartCount === "function") updateCartCount();
+    }
+
+    function changeQty(index, delta) {
+        let cart = JSON.parse(localStorage.getItem('lego_cart')) || [];
+        if (!cart[index]) return;
+
+        const item = cart[index];
+        const styleNames = ['Classic', 'Neon', 'Blueprint'];
+        const styleIdx = styleNames.indexOf(item.selectedStyle) !== -1 ? styleNames.indexOf(item.selectedStyle) : 0;
+
+        let availableStock = 4;
+        if (item.stock) {
+            const stockArray = Array.isArray(item.stock) ? item.stock :
+                              (typeof item.stock === 'string' ? item.stock.split(',').map(Number) : [item.stock]);
+            availableStock = stockArray[styleIdx] || 0;
+        }
+
+        const absoluteMax = Math.min(4, availableStock);
+        let newQty = item.quantity + delta;
+
+        if (delta > 0 && newQty > absoluteMax) {
+            alert(`Максималното количество за поръчка на стил ${item.selectedStyle} е ${absoluteMax} бр.`);
+            return;
+        }
+        if (newQty < 1) return;
+
+        // 1. Обновяваме данните в паметта
+        cart[index].quantity = newQty;
+        localStorage.setItem('lego_cart', JSON.stringify(cart));
+
+        // 2. Обновяваме САМО текста на количеството на екрана (БЕЗ ПРЕМИГВАНЕ)
+        const qtySpan = document.getElementById(`qty-${index}`);
+        const plusBtn = document.getElementById(`plus-${index}`);
+        if (qtySpan) qtySpan.innerText = newQty;
+
+        // Обновяваме визията на плюс бутона ако е стигнат лимита
+        if (plusBtn) {
+            if (newQty >= absoluteMax) {
+                plusBtn.classList.add('opacity-20', 'cursor-not-allowed');
+            } else {
+                plusBtn.classList.remove('opacity-20', 'cursor-not-allowed');
+            }
+        }
+
+        // 3. Обновяваме тоталите долу чрез изчисляване на нов subtotal
+        let newSubtotal = cart.reduce((sum, i) => sum + (i.price * i.quantity), 0);
+        updateTotals(newSubtotal);
+
+        if (typeof updateCartCount === "function") updateCartCount();
+    }
+
+    function removeItem(index) {
+        let cart = JSON.parse(localStorage.getItem('lego_cart')) || [];
+        cart.splice(index, 1);
+        localStorage.setItem('lego_cart', JSON.stringify(cart));
+        renderCart();
+    }
+
+    function updateTotals(subtotal) {
+        const shippingFee = 6.00;
+        let currentShipping = (subtotal >= 100 || subtotal === 0) ? 0 : shippingFee;
+
+        if (subtotal >= 100) {
+            document.getElementById('shipping-price').innerHTML = '<span class="text-green-400">БЕЗПЛАТНА</span>';
+        } else {
+            document.getElementById('shipping-price').innerText = currentShipping.toFixed(2) + " Eur.";
+        }
+
+        const finalTotal = subtotal + currentShipping;
+        document.getElementById('subtotal').innerText = subtotal.toFixed(2) + " Eur.";
+        document.getElementById('total-price').innerText = finalTotal.toFixed(2) + " Eur.";
+    }
+
+    function closeCheckout() {
+        const modal = document.getElementById('checkout-modal');
+        if (modal) {
+            modal.classList.replace('flex', 'hidden');
+            document.body.style.overflow = 'auto';
+        }
+    }
+
+    // ТАЗИ ФУНКЦИЯ САМО ОТВАРЯ МОДАЛА
+    function checkout() {
+        const cart = JSON.parse(localStorage.getItem('lego_cart')) || [];
+        if (cart.length === 0) return alert("Количката е празна!");
+        document.getElementById('checkout-modal').classList.replace('hidden', 'flex');
+        document.body.style.overflow = 'hidden';
+    }
+
+    // ТАЗИ ФУНКЦИЯ ПРАВИ ВСИЧКО ПРИ НАТИСКАНЕ НА "ПОТВЪРДИ"
+    async function submitOrder(event) {
+        event.preventDefault();
+        const cart = JSON.parse(localStorage.getItem('lego_cart')) || [];
+        const btn = event.target.querySelector('button[type="submit"]');
+        const originalBtnText = btn.innerHTML;
+
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner animate-spin"></i> Обработка...';
+
+        try {
+            // 1. НАМАЛЯВАНЕ НА НАЛИЧНОСТТА В MYSQL
+            for (const item of cart) {
+                const reduceResponse = await fetch(`/api/products/${item.id}/reduce-stock`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        styleName: item.selectedStyle,
+                        quantity: item.quantity
+                    })
+                });
+
+                if (!reduceResponse.ok) {
+                    const errorData = await reduceResponse.json();
+                    throw new Error(`Проблем с наличността за ${item.name}: ${errorData.error}`);
+                }
+            }
+
+            // 2. ПОДГОТОВКА И ИЗПРАЩАНЕ НА ИМЕЙЛ (Google Script)
+            const cartSummary = cart.map(item => `${item.name} [Стил: ${item.selectedStyle}] (x${item.quantity}) - ${item.price}лв`).join('\n');
+            const total = document.getElementById('total-price').innerText;
+            document.getElementById('cart-contents-input').value = `ПОРЪЧКА:\n${cartSummary}\n\nОБЩО: ${total}`;
+
+            const formData = new FormData(event.target);
+            const searchParams = new URLSearchParams();
+            formData.forEach((value, key) => searchParams.append(key, value));
+
+            const googleScriptUrl = "https://script.google.com/macros/s/AKfycbwwlK0qwMj1rHHTBJGtAL1DuYb9937oBup_rpcXwGIEAsvChoVix2I_R4tDimF_EuBDNg/exec";
+
+            const emailResponse = await fetch(googleScriptUrl, {
+                method: 'POST',
+                body: searchParams,
+                headers: { "Content-Type": "application/x-www-form-urlencoded" }
+            });
+
+            // 3. ФИНАЛИЗИРАНЕ
+            localStorage.removeItem('lego_cart');
+            document.querySelector('#checkout-modal > div').innerHTML = `
+                <div class="p-20 text-center">
+                    <div class="w-20 h-20 bg-blue-500/20 text-blue-400 rounded-full flex items-center justify-center text-4xl mx-auto mb-6 animate-bounce">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <h2 class="text-3xl font-black text-white uppercase italic">Успешна поръчка!</h2>
+                    <p class="text-gray-400 mt-4">Благодарим Ви! Ще се свържем с Вас за потвърждение.</p>
+                    <a href="index.html" class="inline-block mt-8 bg-white text-black px-8 py-4 rounded-xl font-black uppercase tracking-widest">Към началото</a>
+                </div>`;
+
+            if (typeof updateCartCount === "function") updateCartCount();
+
+        } catch (err) {
+            alert("Грешка: " + err.message);
+            btn.disabled = false;
+            btn.innerHTML = originalBtnText;
+        }
+    }
+
+    document.addEventListener("DOMContentLoaded", renderCart);
+</script>
+<script src="js/footer.js"></script>
+</body>
+</html>
