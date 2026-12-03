@@ -33,13 +33,14 @@ db.connect(err => {
 // 2. Ендпоинт за взимане на всички продукти с техните стилове
 app.get('/api/products', (req, res) => {
     const sql = `
-        SELECT p.*, c.name as category,
+        SELECT p.id, p.name, p.price, p.description, p.category_id,
+               c.name as category,
                GROUP_CONCAT(ps.image_url ORDER BY ps.id) as images,
                GROUP_CONCAT(ps.stock ORDER BY ps.id) as stock
         FROM products p
         LEFT JOIN categories c ON p.category_id = c.id
         LEFT JOIN product_styles ps ON p.id = ps.product_id
-        GROUP BY p.id
+        GROUP BY p.id, p.name, p.price, p.description, p.category_id, c.name
     `;
 
     db.query(sql, (err, results) => {
@@ -48,11 +49,10 @@ app.get('/api/products', (req, res) => {
             return res.status(500).send("Грешка в сървъра");
         }
 
-        // Трансформираме стринговете от GROUP_CONCAT обратно в масиви
         const products = results.map(p => ({
             ...p,
             images: p.images ? p.images.split(',') : [],
-            stock: p.stock ? p.stock.split(',').map(Number) : [0,0,0]
+            stock: p.stock ? p.stock.split(',').map(Number) : [0, 0, 0]
         }));
 
         res.json(products);
@@ -63,14 +63,15 @@ app.get('/api/products', (req, res) => {
 app.get('/api/products/:id', (req, res) => {
     const productId = req.params.id;
     const sql = `
-        SELECT p.*, c.name as category,
+        SELECT p.id, p.name, p.price, p.description, p.category_id,
+               c.name as category,
                GROUP_CONCAT(ps.image_url ORDER BY ps.id) as images,
                GROUP_CONCAT(ps.stock ORDER BY ps.id) as stock
         FROM products p
         LEFT JOIN categories c ON p.category_id = c.id
         LEFT JOIN product_styles ps ON p.id = ps.product_id
         WHERE p.id = ?
-        GROUP BY p.id
+        GROUP BY p.id, p.name, p.price, p.description, p.category_id, c.name
     `;
 
     db.query(sql, [productId], (err, results) => {
@@ -81,7 +82,7 @@ app.get('/api/products/:id', (req, res) => {
         const formattedProduct = {
             ...p,
             images: p.images ? p.images.split(',') : [],
-            stock: p.stock ? p.stock.split(',').map(Number) : [0,0,0]
+            stock: p.stock ? p.stock.split(',').map(Number) : [0, 0, 0]
         };
 
         res.json(formattedProduct);
